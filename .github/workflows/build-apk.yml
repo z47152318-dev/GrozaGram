@@ -1,4 +1,5 @@
 
+
 name: Build GrozaGram APK
 
 on:
@@ -23,9 +24,8 @@ jobs:
 
       - name: Install Android SDK
         uses: android-actions/setup-android@v3
-
-      - name: Install Android packages
-        run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
+        with:
+          packages: 'platforms;android-35,build-tools;35.0.0'
 
       - name: Install Gradle
         uses: gradle/actions/setup-gradle@v4
@@ -40,4 +40,3 @@ jobs:
         with:
           name: GrozaGram-APK
           path: app/build/outputs/apk/debug/app-debug.apk
-
